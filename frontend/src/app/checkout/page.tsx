@@ -44,8 +44,22 @@ function CheckoutContent() {
   const [errorMsg, setErrorMsg] = useState<string>("");
   const [retryOrder, setRetryOrder] = useState<Order | null>(null);
   const [retryOrderLoading, setRetryOrderLoading] = useState(false);
+  const [createdOrderId, setCreatedOrderId] = useState<string | null>(null);
 
   const submittingRef = useRef(false);
+  const activeOrderId = retryOrderId || createdOrderId;
+
+  // Reset processing state if user navigates back from Paystack via browser bfcache
+  useEffect(() => {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        submittingRef.current = false;
+        setStep("summary");
+      }
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
@@ -79,11 +93,11 @@ function CheckoutContent() {
   useEffect(() => {
     if (authLoading || cartLoading) return;
     if (step !== "summary") return;
-    if (retryOrderId) return;
+    if (activeOrderId) return;
     if (items.length === 0) {
       router.replace("/cart");
     }
-  }, [authLoading, cartLoading, step, items, retryOrderId, router]);
+  }, [authLoading, cartLoading, step, items, activeOrderId, router]);
 
   if (!authLoading && !isAuthenticated) return null;
 
@@ -107,8 +121,8 @@ function CheckoutContent() {
     try {
       let orderId: string;
 
-      if (retryOrderId) {
-        orderId = retryOrderId;
+      if (activeOrderId) {
+        orderId = activeOrderId;
       } else {
         const itemSnapshot = items
           .map((item) => ({
@@ -139,7 +153,9 @@ function CheckoutContent() {
           }
         }
 
-        // Rotate to a clean cartId now that the backend locked & cleared the old one
+        // Preserve created order ID before rotating cart so payment-init retries never duplicate orders
+        setCreatedOrderId(orderId);
+        router.replace(`/checkout?orderId=${encodeURIComponent(orderId)}`);
         resetCartSession();
       }
 

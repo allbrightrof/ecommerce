@@ -78,13 +78,14 @@ const initializePayment = async (req, res) => {
 
                 if (
                     existingTx &&
-                    ['pending', 'ongoing', 'processing'].includes(existingTx.status)
+                    ['processing', 'queued'].includes(existingTx.status)
                 ) {
                     return res.status(409).json({
-                        message: 'A payment is currently being processed for this order. Please wait a moment and check your order status.'
+                        message: 'A payment is currently settling for this order. Please wait a moment and check your order status.'
                     });
                 }
-                // Otherwise status is abandoned / failed / reversed — safe to issue a new reference.
+                // Status is ongoing / pending (interrupted before completion), abandoned, failed, or reversed —
+                // safe to issue a fresh payment reference so the customer can reach Paystack checkout.
             } catch (verifyErr) {
                 // Paystack returns 404 if the transaction reference was never opened/found — safe to retry.
                 // Any other error fails closed so we never orphan a potentially successful payment.
