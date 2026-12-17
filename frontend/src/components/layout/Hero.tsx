@@ -7,7 +7,7 @@ export default function Hero() {
       {/* Subtle ambient background accent */}
       <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-14 md:grid-cols-12 md:py-20 lg:gap-16 lg:py-24">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 md:grid-cols-12 md:gap-10 md:py-16 lg:gap-16 lg:py-24">
         {/* Left Editorial Column */}
         <div className="flex flex-col items-start md:col-span-6">
           <div
@@ -19,7 +19,7 @@ export default function Hero() {
           </div>
 
           <h1
-            className="animate-fade-up font-display mt-6 max-w-xl text-5xl font-medium leading-[1.03] tracking-tight text-foreground sm:text-6xl lg:text-7xl"
+            className="animate-fade-up font-display mt-5 max-w-xl text-4xl font-medium leading-[1.05] tracking-tight text-foreground sm:mt-6 sm:text-5xl lg:text-6xl xl:text-7xl"
             style={{ animationDelay: "90ms" }}
           >
             Everything you love.
@@ -29,7 +29,7 @@ export default function Hero() {
           </h1>
 
           <p
-            className="animate-fade-up mt-6 max-w-md text-base leading-7 text-muted"
+            className="animate-fade-up mt-5 max-w-md text-sm leading-7 text-muted sm:mt-6 sm:text-base"
             style={{ animationDelay: "180ms" }}
           >
             Elevated essentials across fashion, technology, beauty and modern
@@ -38,12 +38,12 @@ export default function Hero() {
           </p>
 
           <div
-            className="animate-fade-up mt-9 flex flex-wrap items-center gap-4"
+            className="animate-fade-up mt-8 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
             style={{ animationDelay: "260ms" }}
           >
             <Link
               href="/shop"
-              className="group inline-flex items-center gap-3 bg-foreground px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-accent"
+              className="group inline-flex items-center justify-center gap-3 bg-foreground px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-accent sm:px-8 sm:py-4"
             >
               <span>Shop Collection</span>
               <ArrowRight
@@ -54,7 +54,7 @@ export default function Hero() {
 
             <Link
               href="/shop?sort=newest"
-              className="inline-flex items-center border border-border bg-white px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-foreground transition-all duration-300 hover:border-foreground"
+              className="inline-flex items-center justify-center border border-border bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-foreground transition-all duration-300 hover:border-foreground sm:px-8 sm:py-4"
             >
               New Arrivals
             </Link>
@@ -62,7 +62,7 @@ export default function Hero() {
 
           {/* Trust Indicators */}
           <div
-            className="animate-fade-up mt-12 grid w-full grid-cols-3 gap-6 border-t border-border pt-7"
+            className="animate-fade-up mt-10 grid w-full grid-cols-1 gap-4 border-t border-border pt-6 sm:mt-12 sm:grid-cols-3 sm:gap-5 sm:pt-7"
             style={{ animationDelay: "340ms" }}
           >
             <div className="flex items-start gap-2.5">
@@ -124,13 +124,13 @@ export default function Hero() {
             {/* Floating Editorial Card */}
             <Link
               href="/shop"
-              className="group absolute bottom-5 left-5 right-5 flex items-center justify-between border border-white/30 bg-white/90 px-6 py-4 backdrop-blur-md transition-all duration-300 hover:bg-white sm:right-auto sm:min-w-[300px]"
+              className="group absolute bottom-4 left-4 right-4 flex items-center justify-between border border-white/30 bg-white/90 px-4 py-3.5 backdrop-blur-md transition-all duration-300 hover:bg-white sm:bottom-5 sm:left-5 sm:right-auto sm:min-w-[280px] sm:px-6 sm:py-4"
             >
-              <div>
+              <div className="min-w-0">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
                   The Everyday Edit
                 </p>
-                <p className="font-display mt-1 text-xl font-medium text-foreground">
+                <p className="font-display mt-0.5 text-lg font-medium text-foreground sm:mt-1 sm:text-xl">
                   Find your next signature piece.
                 </p>
               </div>

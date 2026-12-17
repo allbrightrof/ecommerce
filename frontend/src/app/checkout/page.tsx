@@ -240,9 +240,9 @@ function CheckoutContent() {
     isRetryFlow && retryOrder ? retryOrder.totalAmount : totalAmount;
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
       {/* Breadcrumb */}
-      <nav className="mb-8 flex items-center gap-2 text-xs text-muted">
+      <nav className="mb-8 flex flex-wrap items-center gap-2 text-xs text-muted">
         {isRetryFlow ? (
           <>
             <Link href="/account/orders" className="hover:text-foreground">

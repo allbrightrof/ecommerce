@@ -73,21 +73,21 @@ export default function AdminOrdersPage() {
             Orders
           </h1>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <div className="relative">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+          <div className="relative w-full sm:w-60">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" strokeWidth={1.75} />
             <input
               type="text"
               placeholder="Search by ID or customer…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-60 border border-border bg-white py-2.5 pl-9 pr-3 text-sm text-foreground outline-none focus:border-foreground"
+              className="w-full border border-border bg-white py-2.5 pl-9 pr-3 text-sm text-foreground outline-none focus:border-foreground"
             />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="border border-border bg-white px-3 py-2.5 text-sm text-foreground outline-none focus:border-foreground cursor-pointer"
+            className="w-full border border-border bg-white px-3 py-2.5 text-sm text-foreground outline-none focus:border-foreground sm:w-auto cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="pending">Pending</option>

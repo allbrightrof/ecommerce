@@ -97,7 +97,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-7xl px-6 py-12 md:py-16">
+    <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 md:py-16">
       {/* Page Title */}
       <div className="animate-fade-up mb-8 flex flex-col gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -165,7 +165,7 @@ export default function CartPage() {
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-16">
         {/* Left Column: Cart Items */}
         <div className="lg:col-span-2">
-          <div className="divide-y divide-border border-y border-border bg-white px-6">
+          <div className="divide-y divide-border border-y border-border bg-white px-4 sm:px-6">
             {items.map((item) => {
               const product = item.product;
               if (!product) return null;
@@ -271,7 +271,7 @@ export default function CartPage() {
           </div>
 
           {/* Cart Actions */}
-          <div className="mt-6 flex items-center justify-between">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => {

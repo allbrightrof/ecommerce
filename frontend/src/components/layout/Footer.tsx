@@ -24,7 +24,7 @@ const customerLinks: FooterLink[] = [
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-white">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-16 md:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-12 md:gap-12 md:py-16">
         {/* Store information */}
         <div className="md:col-span-5">
           <Link
@@ -97,7 +97,7 @@ export default function Footer() {
 
       {/* Bottom Copyright */}
       <div className="border-t border-border bg-background/60">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-center sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:text-left">
           <p className="text-xs text-muted">
             © 2026 EVERYDAY. All rights reserved.
           </p>

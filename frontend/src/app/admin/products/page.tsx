@@ -402,7 +402,7 @@ export default function AdminProductsPage() {
   return (
     <div className="animate-fade-up p-6 sm:p-8 lg:p-10">
       {/* Header */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
             Catalogue

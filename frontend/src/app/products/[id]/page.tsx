@@ -150,9 +150,9 @@ function ProductDetailContent() {
   const categorySlug = categoryToSlug(product.category);
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-7xl px-6 py-12 md:py-16">
+    <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 md:py-16">
       {/* Breadcrumb Navigation */}
-      <nav className="mb-8 flex items-center gap-2 text-xs text-muted">
+      <nav className="mb-8 flex flex-wrap items-center gap-2 text-xs text-muted">
         <Link href="/" className="transition hover:text-foreground">
           Home
         </Link>
@@ -262,7 +262,7 @@ function ProductDetailContent() {
             </label>
 
             <div className="flex flex-col gap-4 sm:flex-row">
-              <div className="flex w-fit items-center border border-border bg-white">
+              <div className="flex w-full items-center justify-between border border-border bg-white sm:w-fit sm:justify-start">
                 <button
                   type="button"
                   onClick={handleDecrease}

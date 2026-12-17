@@ -15,6 +15,7 @@ import {
   updateCartItemApi,
   removeCartItemApi,
   clearCartApi,
+  ApiError,
 } from "@/lib/api";
 
 interface CartContextType {
@@ -76,7 +77,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setError(null);
     } catch (err: unknown) {
       const isNetworkError =
-        err instanceof TypeError && err.message === "Failed to fetch";
+        (err instanceof TypeError && err.message === "Failed to fetch") ||
+        (err instanceof ApiError && err.status === 0);
       if (!isNetworkError) {
         console.warn("Unable to refresh cart:", err);
       }

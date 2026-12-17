@@ -40,7 +40,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
       <AnnouncementBar />
       <Navbar />
 
-      <main className="mx-auto min-h-[75vh] w-full max-w-7xl px-6 py-12 md:py-16">
+      <main className="mx-auto min-h-[75vh] w-full max-w-7xl px-4 py-10 sm:px-6 md:py-16">
         {/* Account Header */}
         <div className="animate-fade-up mb-10 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>

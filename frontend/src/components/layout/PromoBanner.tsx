@@ -4,10 +4,10 @@ import Reveal from "@/components/ui/Reveal";
 
 export default function PromoBanner() {
   return (
-    <section className="bg-white py-14">
-      <div className="mx-auto w-full max-w-7xl px-6">
+    <section className="bg-white py-10 sm:py-14">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         <Reveal>
-          <div className="group relative flex min-h-[400px] items-center overflow-hidden border border-border bg-[#E8E1D6] px-8 py-16 md:px-16">
+          <div className="group relative flex min-h-[340px] items-center overflow-hidden border border-border bg-[#E8E1D6] px-6 py-12 sm:min-h-[380px] sm:px-10 sm:py-16 md:min-h-[400px] md:px-16">
             {/* Background image with subtle hover zoom */}
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 ease-out group-hover:scale-105"

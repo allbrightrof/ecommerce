@@ -31,8 +31,8 @@ const benefits: Benefit[] = [
 
 export default function WhyShopUs() {
   return (
-    <section className="bg-background py-20 border-t border-border">
-      <div className="mx-auto w-full max-w-7xl px-6">
+    <section className="bg-background py-14 sm:py-20 border-t border-border">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         <Reveal>
           <div className="mb-12 text-center">
             <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">

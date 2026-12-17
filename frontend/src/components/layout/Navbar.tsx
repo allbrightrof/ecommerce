@@ -47,14 +47,14 @@ function NavbarContent() {
           : "border-border/80 bg-white/95 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:py-5">
-        {/* Left: Mobile menu toggle + Brand */}
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 md:py-4 lg:py-5">
+        {/* Left: Mobile/Tablet menu toggle + Brand */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 items-center justify-center border border-border text-foreground transition hover:border-foreground md:hidden cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center border border-border text-foreground transition hover:border-foreground lg:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" strokeWidth={1.75} />
@@ -65,9 +65,9 @@ function NavbarContent() {
 
           <Link
             href="/"
-            className="group flex items-baseline gap-0.5 text-2xl font-semibold tracking-tight text-foreground"
+            className="group flex items-baseline gap-0.5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
           >
-            <span className="font-display text-[28px] font-semibold tracking-[0.06em]">
+            <span className="font-display text-2xl font-semibold tracking-[0.06em] sm:text-[28px]">
               EVERYDAY
             </span>
             <span className="text-accent transition-transform duration-300 group-hover:scale-125">
@@ -77,7 +77,7 @@ function NavbarContent() {
         </div>
 
         {/* Center: Desktop Nav */}
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
           {NAV_LINKS.map((link) => {
             const active = isLinkActive(link.href);
             return (
@@ -102,7 +102,7 @@ function NavbarContent() {
         </nav>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-4 sm:gap-5">
+        <div className="flex items-center gap-2 sm:gap-4 lg:gap-5">
           <Link
             href="/shop"
             aria-label="Search products"
@@ -147,9 +147,9 @@ function NavbarContent() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {mobileOpen && (
-        <div className="animate-slide-down border-t border-border bg-white px-6 py-5 md:hidden">
+        <div className="animate-slide-down border-t border-border bg-white px-4 py-5 sm:px-6 lg:hidden">
           <nav className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => {
               const active = isLinkActive(link.href);

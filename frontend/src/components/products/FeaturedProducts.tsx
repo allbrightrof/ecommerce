@@ -66,8 +66,8 @@ export default function FeaturedProducts() {
   }, []);
 
   return (
-    <section className="bg-background py-20 border-b border-border">
-      <div className="mx-auto w-full max-w-7xl px-6">
+    <section className="bg-background py-14 sm:py-20 border-b border-border">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         <Reveal>
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>

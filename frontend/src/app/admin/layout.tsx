@@ -119,8 +119,8 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 flex-shrink-0 flex-col border-r border-border bg-white md:flex">
+      {/* Desktop/Tablet Sidebar */}
+      <aside className="hidden w-56 flex-shrink-0 flex-col border-r border-border bg-white md:flex lg:w-64">
         <div className="border-b border-border px-6 py-6">
           <Link
             href="/admin"
@@ -185,8 +185,8 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* Main content */}
-      <main className="flex-1 overflow-auto">{children}</main>
+      {/* Main content (min-w-0 prevents wide tables from overflowing flex container) */}
+      <main className="flex-1 min-w-0 overflow-auto">{children}</main>
     </div>
   );
 }

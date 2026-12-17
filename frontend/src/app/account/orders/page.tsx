@@ -163,7 +163,7 @@ function OrdersContent() {
                     <span>
                       {order.items.length} item{order.items.length !== 1 ? "s" : ""}:
                     </span>
-                    <span className="font-medium text-foreground truncate max-w-xs">
+                    <span className="max-w-full truncate font-medium text-foreground sm:max-w-xs">
                       {order.items.map((i) => `${i.quantity}x ${i.name}`).join(", ")}
                     </span>
                   </div>
