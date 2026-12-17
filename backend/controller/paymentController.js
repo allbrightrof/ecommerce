@@ -111,7 +111,28 @@ const initializePayment = async (req, res) => {
 
       
         const reference = crypto.randomBytes(16).toString('hex');
-        const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/+$/, '');
+        const configuredFrontendUrl = process.env.FRONTEND_URL
+            ? process.env.FRONTEND_URL.replace(/\/+$/, '')
+            : '';
+        const trustedOrigins = new Set(
+            [
+                configuredFrontendUrl,
+                'https://ecommerce-psi-teal.vercel.app',
+                'http://localhost:3000'
+            ].filter(Boolean)
+        );
+        const requestOrigin =
+            typeof req.headers.origin === 'string'
+                ? req.headers.origin.replace(/\/+$/, '')
+                : '';
+        const defaultFrontendUrl =
+            configuredFrontendUrl ||
+            (process.env.NODE_ENV === 'production' || process.env.RENDER
+                ? 'https://ecommerce-psi-teal.vercel.app'
+                : 'http://localhost:3000');
+        const frontendUrl = trustedOrigins.has(requestOrigin)
+            ? requestOrigin
+            : defaultFrontendUrl;
 
         const response = await axios.post(
             'https://api.paystack.co/transaction/initialize',
